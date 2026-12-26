@@ -1,3 +1,4 @@
+import { ContinuousDeployment } from "@bifravst/ci"
 import {
   Stack,
   aws_lambda as Lambda,
@@ -18,6 +19,7 @@ export class PhotosCDNStack extends Stack {
       stackName,
       photosBucketName,
       imageMagickLayerBucketName,
+      continuousDeployment,
     }: {
       stackName: string
       /**
@@ -26,9 +28,26 @@ export class PhotosCDNStack extends Stack {
        */
       photosBucketName?: string
       imageMagickLayerBucketName: string
+      /**
+       * The production stack sets this up so GitHub Actions can deploy it.
+       * Test stacks leave it undefined and do not need production credentials.
+       */
+      continuousDeployment?: {
+        repository: { owner: string; repo: string }
+        gitHubOICDProviderArn: string
+      }
     },
   ) {
     super(parent, stackName)
+
+    if (continuousDeployment !== undefined) {
+      const cd = new ContinuousDeployment(this, continuousDeployment)
+      new CfnOutput(this, "cdRoleArn", {
+        value: cd.role.roleArn,
+        exportName: `${this.stackName}:cdRoleArn`,
+        description: "Role ARN to assume in the deploy GitHub Actions workflow",
+      })
+    }
 
     // This bucket serves the images
     const photosBucket =

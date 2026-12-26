@@ -6,6 +6,10 @@ export class PhotosCDNApp extends App {
     stackName: string
     photosBucketName?: string
     imageMagickLayerBucketName: string
+    continuousDeployment?: {
+      repository: { owner: string; repo: string }
+      gitHubOICDProviderArn: string
+    }
   }) {
     super()
 
