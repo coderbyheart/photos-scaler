@@ -78,7 +78,7 @@ export class PhotosCDNStack extends Stack {
       code: Lambda.Code.fromAsset(path.join(process.cwd(), "lambda.zip")),
       layers: [layerVersion],
       handler: "index.handler",
-      runtime: Lambda.Runtime.NODEJS_24_X,
+      runtime: Lambda.Runtime.NODEJS_26_X,
       timeout: Duration.seconds(30),
       memorySize: 1792,
       logGroup: resizeImageFnLogGroup,
