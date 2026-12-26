@@ -20,7 +20,7 @@
   "devDependencies": {
     "@aws-sdk/client-s3": "3.1177.0",
     "@coderbyheart/oxlint-config": "1.0.1",
-    "@swc/core": "1.16.22",
+    "@swc/core": "1.16.32",
     "@types/aws-lambda": "8.10.164",
     "@types/node": "26.6.6",
     "@types/yazl": "3.3.1",
