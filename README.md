@@ -38,6 +38,22 @@ would silently break any stack deployed to another region.
 The bucket must contain `image-magick-layer.zip`, built using
 [imagemagick-aws-lambda-2](https://github.com/CyprusCodes/imagemagick-aws-lambda-2).
 
+## Continuous deployment
+
+On `saga`, after all checks pass, `semantic-release` creates a GitHub release
+and triggers the `Deploy` workflow, which deploys the production stack
+(`photos-cdn`) through the GitHub `production` environment.
+
+The production stack creates the deployment role using
+[`ContinuousDeployment`](https://github.com/bifravst/ci/tree/saga/cdk). The
+stack has to be deployed once manually so the role exists and its `cdRoleArn`
+output can be configured in GitHub:
+
+- `AWS_ROLE` secret: the `cdRoleArn` of the `photos-cdn` stack
+- `AWS_REGION` variable: the region the production stack runs in
+- `IMAGEMAGICK_LAYER_BUCKET` secret: the ImageMagick layer bucket **in that
+  region**
+
 ## End-to-end tests
 
 The end-to-end tests deploy a stack of their own, upload the fixtures in

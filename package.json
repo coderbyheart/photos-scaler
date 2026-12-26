@@ -9,6 +9,10 @@
   ],
   "license": "MIT",
   "author": "Markus Tacker <m@coderbyheart.com> | https://coderbyheart.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coderbyheart/photos-scaler.git"
+  },
   "type": "module",
   "scripts": {
     "prepare": "husky && check-node-version --package",
@@ -18,7 +22,9 @@
     "format:check": "oxfmt --check"
   },
   "devDependencies": {
+    "@aws-sdk/client-iam": "3.1196.0",
     "@aws-sdk/client-s3": "3.1196.0",
+    "@bifravst/ci": "3.0.3",
     "@coderbyheart/oxlint-config": "1.0.1",
     "@swc/core": "1.16.32",
     "@types/aws-lambda": "8.10.166",
@@ -27,6 +33,7 @@
     "aws-cdk": "2.1152.0",
     "aws-cdk-lib": "2.279.0",
     "cdk": "2.1152.0",
+    "chalk": "6.0.1",
     "check-node-version": "4.2.1",
     "constructs": "10.8.1",
     "husky": "9.1.7",
@@ -43,6 +50,23 @@
     ],
     "*.{md,json,yaml,yml,js,css}": [
       "oxfmt --write"
+    ]
+  },
+  "release": {
+    "branches": [
+      "saga"
+    ],
+    "remoteTags": true,
+    "plugins": [
+      "@semantic-release/commit-analyzer",
+      "@semantic-release/release-notes-generator",
+      [
+        "@semantic-release/github",
+        {
+          "successCommentCondition": false,
+          "failTitle": false
+        }
+      ]
     ]
   },
   "engines": {

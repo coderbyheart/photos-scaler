@@ -1,3 +1,6 @@
+import { IAMClient } from "@aws-sdk/client-iam"
+import { ensureGitHubOIDCProvider } from "@bifravst/ci"
+import pJSON from "./package.json" with { type: "json" }
 import { PhotosCDNApp } from "./PhotosCDNApp.ts"
 import { compile } from "./compile.ts"
 
@@ -11,6 +14,13 @@ const fromEnv = (name: string): string | undefined => {
 
 const productionStackName = "photos-cdn"
 const stackName = fromEnv("STACK_NAME") ?? productionStackName
+const isProduction = stackName === productionStackName
+
+const repoUrl = new URL(pJSON.repository.url)
+const repository = {
+  owner: repoUrl.pathname.split("/")[1] ?? "coderbyheart",
+  repo: repoUrl.pathname.split("/")[2]?.replace(/\.git$/, "") ?? "photos-scaler",
+}
 
 // A Lambda layer can only be read from a bucket in the region of the stack, so
 // there is no default that works everywhere. Deploying with the wrong bucket
@@ -25,6 +35,14 @@ new PhotosCDNApp({
   stackName,
   // Only production serves the real photos. Every other stack is an end-to-end
   // test stack and creates a throw-away bucket for its fixtures.
-  photosBucketName: stackName === productionStackName ? "photos.coderbyheart" : undefined,
+  photosBucketName: isProduction ? "photos.coderbyheart" : undefined,
   imageMagickLayerBucketName,
+  continuousDeployment: isProduction
+    ? {
+        repository,
+        gitHubOICDProviderArn: await ensureGitHubOIDCProvider({
+          iam: new IAMClient({}),
+        }),
+      }
+    : undefined,
 })
