@@ -1,14 +1,14 @@
-import { App } from "aws-cdk-lib";
-import { PhotosCDNStack } from "./PhotosCDNStack.ts";
+import { App } from "aws-cdk-lib"
+import { PhotosCDNStack } from "./PhotosCDNStack.ts"
 
 export class PhotosCDNApp extends App {
   constructor(args: {
-    stackName: string;
-    photosBucketName?: string;
-    imageMagickLayerBucketName: string;
+    stackName: string
+    photosBucketName?: string
+    imageMagickLayerBucketName: string
   }) {
-    super();
+    super()
 
-    new PhotosCDNStack(this, args);
+    new PhotosCDNStack(this, args)
   }
 }

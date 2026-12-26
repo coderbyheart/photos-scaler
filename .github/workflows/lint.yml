@@ -1,0 +1,32 @@
+name: Lint
+
+# Lint + format checks for the TypeScript code: type-aware oxlint
+# (@coderbyheart/oxlint-config) and oxfmt — see oxlint.config.ts and
+# .oxfmtrc.json.
+
+on:
+  push:
+    branches: [saga]
+  pull_request:
+
+concurrency:
+  group: lint-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 26
+
+      - name: Install dependencies
+        run: npm install --no-fund --no-audit
+
+      - name: Lint (oxlint, type-aware)
+        run: npm run lint
+
+      - name: Format check (oxfmt)
+        run: npm run format:check

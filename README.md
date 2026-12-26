@@ -20,7 +20,7 @@ the WebP quality and defaults to 6.
 
 ## Node & NPM
 
-This project requires Node.js `>=24.18.1 <25` and npm `>=12.0.2 <13`, enforced
+This project requires Node.js `>=26.15.1 <25` and npm `>=12.0.2 <13`, enforced
 via `check-node-version` on `npm install` and `npm ci`. The workflow installs the
 npm version from `engines.npm`, so `package.json` is the single source of truth.
 
